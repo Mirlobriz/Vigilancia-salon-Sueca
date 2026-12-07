@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vigilancia Salón del Reino Sueca - Disponibilidad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            msbg: '#f3f2f1',
+            msrow: '#faf9f8',
+            msteal: {
+              50: '#eef7f7',
+              100: '#d5ecec',
+              600: '#03787c',
+              700: '#026367',
+              800: '#024e51',
+            },
+          },
+          fontFamily: {
+            sans: ['"Segoe UI"', '-apple-system', 'BlinkMacSystemFont', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #f3f2f1;
+      color: #252423;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .ms-radio-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 2px solid #605e5c;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .ms-radio-btn:hover:not([data-blocked="true"]) {
+      border-color: #03787c;
+      box-shadow: 0 0 0 4px rgba(3, 120, 124, 0.14);
+    }
+
+    .ms-radio-btn[data-checked="true"] {
+      border-color: #03787c;
+      background-color: #ffffff;
+    }
+
+    .ms-radio-btn[data-checked="true"]::after {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background-color: #03787c;
+      display: block;
+    }
+
+    .ms-radio-btn[data-blocked="true"] {
+      border-color: #c8c6c4;
+      border-style: dashed;
+      background-color: #edebe9;
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .ms-cell-selected {
+      background-color: rgba(3, 120, 124, 0.08) !important;
+    }
+
+    .ms-cell-blocked {
+      background-color: #f3f2f1 !important;
+    }
+
+    .ms-mobile-pill {
+      min-height: 54px;
+      border-radius: 0.5rem;
+      border: 1.5px solid #c8c6c4;
+      background-color: #ffffff;
+      transition: all 0.14s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.35rem;
+      text-align: center;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ms-mobile-pill:active:not([data-blocked="true"]) {
+      transform: scale(0.97);
+    }
+
+    .ms-mobile-pill[data-checked="true"] {
+      border-color: #03787c;
+      background-color: #eef7f7;
+      box-shadow: inset 0 0 0 1px #03787c;
+    }
+
+    .ms-mobile-pill[data-blocked="true"] {
+      border-color: #d2d0ce;
+      border-style: dashed;
+      background-color: #f3f2f1;
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .ms-switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .ms-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .ms-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #8a8886;
+      border-radius: 9999px;
+      transition: 0.2s;
+    }
+
+    .ms-slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 9999px;
+      transition: 0.2s;
+    }
+
+    .ms-switch input:checked + .ms-slider {
+      background-color: #03787c;
+    }
+
+    .ms-switch input:checked + .ms-slider:before {
+      transform: translateX(20px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <main id="view-form" class="flex-1 py-5 sm:py-10 px-3 sm:px-6">
+    <div class="max-w-4xl mx-auto space-y-4">
+
+      <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] overflow-hidden">
+        <div class="h-2.5 w-full bg-[#03787c]"></div>
+
+        <div class="p-5 sm:p-8 space-y-3">
+          <div>
+            <h1 class="text-xl sm:text-3xl font-semibold text-[#252423] tracking-tight">
+              Vigilancia Salón del Reino Sueca
+            </h1>
+            <p id="form-week-subtitle" class="mt-1.5 text-sm sm:text-base font-semibold uppercase tracking-wide text-[#03787c]">
+              SEMANA DEL 4 AL 10 DE ENERO - Disponibilidad
+            </p>
+          </div>
+
+          <p class="text-xs sm:text-sm text-[#605e5c] leading-relaxed pt-1">
+            Cuando envíe este formulario, no recopilará automáticamente sus detalles, como el nombre y la dirección de correo electrónico, a menos que lo proporcione usted mismo.
+          </p>
+
+          <p class="text-xs font-medium text-[#323130]">
+            <span class="text-[#a4262c] font-bold">*</span> Obligatorio
+          </p>
+
+          <div class="mt-2 rounded-md bg-[#faf9f8] border border-[#e1dfdd] px-3.5 py-3 text-xs sm:text-sm text-[#323130] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <p id="form-helper-instructions" class="leading-relaxed">
+              Pulse los días y horarios en los que esté disponible. Puede marcar <strong>varios días en la misma franja</strong> y volver a pulsar un turno marcado para quitarlo.
+            </p>
+            <button
+              type="button"
+              onclick="resetCurrentFormSelections(false)"
+              class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded bg-white hover:bg-[#f3f2f1] text-[#323130] border border-[#8a8886] text-xs font-medium transition cursor-pointer"
+            >
+              Limpiar selección
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="form-rule-toast"
+        role="status"
+        aria-live="polite"
+        class="hidden rounded-lg border px-4 py-3 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-2xs"
+      >
+        <span id="form-rule-toast-text" class="font-medium"></span>
+        <button
+          type="button"
+          onclick="hideFormToast()"
+          aria-label="Cerrar aviso"
+          class="font-bold opacity-75 hover:opacity-100 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="ms-availability-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+
+        <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] p-5 sm:p-8 space-y-3">
+          <label for="input-volunteer-name" class="block text-base sm:text-lg font-semibold text-[#252423]">
+            1. Nombre <span class="text-[#a4262c]">*</span>
+          </label>
+          <input
+            id="input-volunteer-name"
+            type="text"
+            required
+            placeholder="Escriba su respuesta"
+            oninput="updateLiveSummary()"
+            class="w-full max-w-xl rounded border border-[#8a8886] bg-white px-3.5 py-2.5 text-sm sm:text-base text-[#252423] placeholder-[#605e5c] focus:border-[#03787c] focus:outline-none focus:ring-2 focus:ring-[#03787c]/20 transition"
+          />
+          <p id="error-volunteer-name" class="hidden text-xs font-medium text-[#a4262c]">
+            Esta pregunta es obligatoria. Por favor, escriba su nombre.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] p-4 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold text-[#252423]">
+                2. Horarios Lunes y Domingo
+              </h2>
+              <p class="text-xs text-[#605e5c] mt-0.5">
+                Puede marcar ambos días en la misma franja horaria si está disponible.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="clearSingleDay('Lunes')"
+                class="px-2.5 py-1.5 rounded text-xs border border-[#e1dfdd] bg-[#faf9f8] hover:bg-[#f3f2f1] text-[#605e5c] transition cursor-pointer"
+              >
+                Limpiar Lunes
+              </button>
+              <button
+                type="button"
+                onclick="clearSingleDay('Domingo')"
+                class="px-2.5 py-1.5 rounded text-xs border border-[#e1dfdd] bg-[#faf9f8] hover:bg-[#f3f2f1] text-[#605e5c] transition cursor-pointer"
+              >
+                Limpiar Domingo
+              </button>
+            </div>
+          </div>
+
+          <div id="mobile-cards-mon-sun" class="md:hidden space-y-3"></div>
+
+          <div class="hidden md:block rounded border border-[#e1dfdd] overflow-hidden">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-white border-b border-[#e1dfdd] text-xs sm:text-sm font-semibold text-[#323130]">
+                  <th class="py-3.5 px-4 w-5/12">Franja horaria</th>
+                  <th class="py-3.5 px-3 text-center">Lunes</th>
+                  <th class="py-3.5 px-3 text-center">Domingo</th>
+                  <th id="th-row-action-mon-sun" class="py-3.5 px-3 text-right w-32 text-xs font-normal text-[#605e5c]">
+                    Acción rápida
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="tbody-mon-sun" class="divide-y divide-[#edebe9] text-xs sm:text-sm text-[#323130]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] p-4 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold text-[#252423]">
+                3. Horarios Martes a Sábado
+              </h2>
+              <p class="text-xs text-[#605e5c] mt-0.5">
+                Marque los días que desee en cada franja horaria (o use «Toda la fila» para repetir el mismo turno).
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="clearMultipleDays(['Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'])"
+              class="px-2.5 py-1.5 rounded text-xs border border-[#e1dfdd] bg-[#faf9f8] hover:bg-[#f3f2f1] text-[#605e5c] transition cursor-pointer"
+            >
+              Limpiar Martes a Sábado
+            </button>
+          </div>
+
+          <div id="mobile-cards-tue-sat" class="md:hidden space-y-3"></div>
+
+          <div class="hidden md:block rounded border border-[#e1dfdd] overflow-hidden">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-white border-b border-[#e1dfdd] text-xs sm:text-sm font-semibold text-[#323130]">
+                  <th class="py-3.5 px-4 w-36">Franja horaria</th>
+                  <th class="py-3.5 px-2 text-center">Martes</th>
+                  <th class="py-3.5 px-2 text-center">Miércoles</th>
+                  <th class="py-3.5 px-2 text-center">Jueves</th>
+                  <th class="py-3.5 px-2 text-center">Viernes</th>
+                  <th class="py-3.5 px-2 text-center">Sábado</th>
+                  <th id="th-row-action-tue-sat" class="py-3.5 px-3 text-right w-32 text-xs font-normal text-[#605e5c]">
+                    Acción rápida
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="tbody-tue-sat" class="divide-y divide-[#edebe9] text-xs sm:text-sm text-[#323130]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] p-4 sm:p-7 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-semibold text-[#252423]">
+                Resumen de turnos seleccionados
+              </h3>
+              <p id="live-summary-counter" class="text-xs text-[#605e5c]">
+                0 turnos marcados en la semana.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="copyLiveSummaryText()"
+              class="px-3 py-1.5 rounded text-xs font-medium bg-[#faf9f8] hover:bg-[#f3f2f1] text-[#323130] border border-[#8a8886] transition cursor-pointer"
+            >
+              <span id="live-copy-btn-text">Copiar resumen</span>
+            </button>
+          </div>
+
+          <div id="live-summary-cards" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+        </div>
+
+        <div class="pt-2 pb-10 space-y-3">
+          <div class="flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-8 py-3 sm:py-2.5 rounded bg-[#03787c] hover:bg-[#026367] active:scale-[0.99] text-white text-sm sm:text-base font-semibold shadow-xs transition cursor-pointer"
+            >
+              Enviar
+            </button>
+            <span id="form-submit-inline-msg" class="text-xs sm:text-sm font-medium text-[#a4262c]"></span>
+          </div>
+
+          <p class="text-xs text-[#605e5c] select-none">
+            <span id="secret-admin-trigger">No revele nunca su contraseña.</span> · Vigilancia Salón del Reino Sueca
+          </p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <section id="view-confirmation" class="hidden flex-1 py-8 sm:py-10 px-3 sm:px-6">
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-sm border border-[#e1dfdd] overflow-hidden">
+      <div class="h-2.5 w-full bg-[#03787c]"></div>
+
+      <div class="p-5 sm:p-10 space-y-6">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-full bg-[#eef7f7] border border-[#03787c]/30 text-[#03787c] flex items-center justify-center text-xl font-bold shrink-0">
+            ✓
+          </div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-semibold text-[#252423]">
+              ¡Gracias! Tu respuesta se ha enviado.
+            </h2>
+            <p id="confirm-week-label" class="text-xs sm:text-sm font-semibold text-[#03787c] mt-1">
+              Vigilancia Salón del Reino Sueca · SEMANA DEL 4 AL 10 DE ENERO
+            </p>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[#605e5c] leading-relaxed">
+          Tu disponibilidad ha quedado registrada correctamente. Pulsa el botón inferior para copiar el resumen y enviárselo por WhatsApp al encargado de vigilancia:
+        </p>
+
+        <div class="rounded-md bg-[#faf9f8] border border-[#e1dfdd] p-4">
+          <pre id="confirm-receipt-pre" class="text-xs sm:text-sm text-[#252423] font-mono whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
+          <button
+            type="button"
+            onclick="copyConfirmationReceiptText()"
+            class="px-5 py-3 sm:py-2.5 rounded bg-[#03787c] hover:bg-[#026367] text-white text-xs sm:text-sm font-semibold transition cursor-pointer text-center"
+          >
+            <span id="confirm-copy-btn-text">Copiar resumen para WhatsApp</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="handleSendAnotherResponse()"
+            class="px-5 py-3 sm:py-2.5 rounded bg-white hover:bg-[#f3f2f1] text-[#252423] border border-[#8a8886] text-xs sm:text-sm font-semibold transition cursor-pointer text-center"
+          >
+            Enviar otra respuesta
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-admin" class="hidden flex-1 py-5 sm:py-8 px-3 sm:px-6">
+    <div class="max-w-7xl mx-auto space-y-5">
+
+      <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] overflow-hidden">
+        <div class="h-2 w-full bg-[#03787c]"></div>
+        <div class="p-4 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-[#03787c] text-white">
+                Modo Administrador
+              </span>
+              <span id="admin-count-pill" class="px-2.5 py-0.5 rounded text-xs font-semibold bg-[#f3f2f1] text-[#323130] border border-[#e1dfdd]">
+                0 respuestas
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-2xl font-semibold text-[#252423] mt-1.5">
+              Control de Turnos y Cuadrante Semanal — Salón del Reino Sueca
+            </h2>
+            <p class="text-xs sm:text-sm text-[#605e5c] mt-0.5">
+              Configura la semana, cambia la clave PIN, ajusta las reglas del formulario y arma el cuadrante semanal.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="logoutAdminAndReturnToForm()"
+              class="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded bg-[#03787c] hover:bg-[#026367] text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Cerrar sesión / Volver al formulario
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="admin-toast"
+        class="hidden rounded-lg border border-[#03787c]/30 bg-[#eef7f7] text-[#024e51] px-4 py-3 text-xs sm:text-sm flex items-center justify-between"
+      >
+        <span id="admin-toast-text" class="font-medium"></span>
+        <button type="button" onclick="document.getElementById('admin-toast').classList.add('hidden')" class="font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+        <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] p-4 sm:p-5 space-y-4">
+          <div class="space-y-2">
+            <h3 class="text-sm font-semibold text-[#252423]">
+              1. Título de la semana en el formulario
+            </h3>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="admin-week-title-input"
+                type="text"
+                placeholder="Ej. SEMANA DEL 4 AL 10 DE ENERO"
+                class="flex-1 rounded border border-[#8a8886] px-3 py-2 text-xs sm:text-sm text-[#252423] focus:border-[#03787c] focus:outline-none"
+              />
+              <button
+                type="button"
+                onclick="updateWeekTitleFromAdmin()"
+                class="px-3.5 py-2 rounded bg-[#03787c] hover:bg-[#026367] text-white text-xs font-semibold transition cursor-pointer"
+              >
+                Guardar
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#edebe9] space-y-2">
+            <h4 class="text-xs font-semibold text-[#252423]">
+              Clave PIN de administrador (actual: <span id="admin-current-pin-label" class="font-mono text-[#03787c]">1234</span>)
+            </h4>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="admin-new-pin-input"
+                type="text"
+                maxlength="12"
+                placeholder="Nueva clave (mín. 4 caracteres)"
+                class="flex-1 rounded border border-[#8a8886] px-3 py-1.5 text-xs sm:text-sm text-[#252423] focus:border-[#03787c] focus:outline-none"
+              />
+              <button
+                type="button"
+                onclick="updateAdminPinFromPanel()"
+                class="px-3.5 py-1.5 rounded bg-[#faf9f8] hover:bg-[#f3f2f1] text-[#323130] border border-[#8a8886] text-xs font-semibold transition cursor-pointer"
+              >
+                Cambiar clave
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-semibold text-[#252423]">
+            2. Reglas activas del formulario
+          </h3>
+
+          <div class="space-y-2.5 text-xs">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="font-semibold text-[#323130] block">Evitar turnos seguidos en el mismo día</span>
+                <span class="text-[#605e5c]">Bloquea automáticamente la franja anterior y posterior</span>
+              </div>
+              <span class="ms-switch">
+                <input id="rule-toggle-no-consecutive" type="checkbox" onchange="handleRuleToggleChange('noConsecutive')" />
+                <span class="ms-slider"></span>
+              </span>
+            </label>
+
+            <label class="flex items-center justify-between gap-3 cursor-pointer pt-1.5 border-t border-[#edebe9]">
+              <div>
+                <span class="font-semibold text-[#323130] block">Limitar a máximo 1 turno por día</span>
+                <span class="text-[#605e5c]">Impide elegir más de un horario en un mismo día</span>
+              </div>
+              <span class="ms-switch">
+                <input id="rule-toggle-max-one" type="checkbox" onchange="handleRuleToggleChange('maxOnePerDay')" />
+                <span class="ms-slider"></span>
+              </span>
+            </label>
+
+            <label class="flex items-center justify-between gap-3 cursor-pointer pt-1.5 border-t border-[#edebe9]">
+              <div>
+                <span class="font-semibold text-[#323130] block">Permitir varios días por franja</span>
+                <span class="text-[#605e5c]">Habilita selección múltiple y botón «Toda la fila»</span>
+              </div>
+              <span class="ms-switch">
+                <input id="rule-toggle-multi-days" type="checkbox" checked onchange="handleRuleToggleChange('allowMultiDaysPerSlot')" />
+                <span class="ms-slider"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-semibold text-[#252423]">
+            3. Exportar Planning y gestionar datos
+          </h3>
+          <p class="text-xs text-[#605e5c]">
+            Copia el cuadrante listo para pegar en WhatsApp o descárgalo en CSV para abrirlo en Excel.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onclick="copyPlanningWhatsApp()"
+              class="px-3.5 py-2 rounded bg-[#03787c] hover:bg-[#026367] text-white text-xs font-semibold transition cursor-pointer"
+            >
+              <span id="admin-wa-btn-label">Copiar Planning para WhatsApp</span>
+            </button>
+            <button
+              type="button"
+              onclick="downloadPlanningCSV()"
+              class="px-3.5 py-2 rounded bg-white hover:bg-[#f3f2f1] text-[#323130] border border-[#8a8886] text-xs font-semibold transition cursor-pointer"
+            >
+              Descargar CSV (Excel)
+            </button>
+            <button
+              type="button"
+              onclick="downloadResponsesCSV()"
+              class="px-3.5 py-2 rounded bg-white hover:bg-[#f3f2f1] text-[#323130] border border-[#8a8886] text-xs font-semibold transition cursor-pointer"
+            >
+              CSV Respuestas
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-[#edebe9] flex flex-wrap gap-2">
+            <button
+              type="button"
+              onclick="restoreSampleResponses()"
+              class="px-3 py-1.5 rounded bg-[#faf9f8] hover:bg-[#f3f2f1] text-[#323130] border border-[#e1dfdd] text-xs font-medium transition cursor-pointer"
+            >
+              Cargar 4 ejemplos
+            </button>
+            <button
+              type="button"
+              onclick="removeOnlySampleResponses()"
+              class="px-3 py-1.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-medium transition cursor-pointer"
+            >
+              Borrar ejemplos
+            </button>
+            <button
+              type="button"
+              onclick="openConfirmClearAllModal()"
+              class="px-3 py-1.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-medium transition cursor-pointer"
+            >
+              Vaciar todo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-kpi-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+
+      <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] p-4 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#edebe9] pb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-semibold text-[#252423]">
+              Cuadrante Semanal de Disponibilidad (Planning)
+            </h3>
+            <p class="text-xs sm:text-sm text-[#605e5c]">
+              En <span class="font-semibold text-emerald-700">verde</span> los turnos con hermanos disponibles y en <span class="font-semibold text-rose-700">rojo</span> los turnos sin cubrir.
+            </p>
+          </div>
+          <span id="admin-matrix-week-pill" class="self-start sm:self-center px-3 py-1 rounded text-xs font-semibold uppercase bg-[#eef7f7] text-[#03787c] border border-[#03787c]/25">
+            SEMANA DEL 4 AL 10 DE ENERO
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-semibold text-[#03787c]">
+            A. Lunes y Domingo
+          </h4>
+          <div id="admin-mobile-planning-mon-sun" class="md:hidden space-y-2.5"></div>
+          <div class="hidden md:block rounded border border-[#e1dfdd] overflow-hidden">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-[#faf9f8] border-b border-[#e1dfdd] text-xs sm:text-sm font-semibold text-[#323130]">
+                  <th class="py-3 px-4 w-44">Franja horaria</th>
+                  <th class="py-3 px-4">Lunes</th>
+                  <th class="py-3 px-4">Domingo</th>
+                </tr>
+              </thead>
+              <tbody id="admin-planning-mon-sun" class="divide-y divide-[#edebe9] text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-semibold text-[#03787c]">
+            B. Martes a Sábado
+          </h4>
+          <div id="admin-mobile-planning-tue-sat" class="md:hidden space-y-2.5"></div>
+          <div class="hidden md:block rounded border border-[#e1dfdd] overflow-hidden">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-[#faf9f8] border-b border-[#e1dfdd] text-xs sm:text-sm font-semibold text-[#323130]">
+                  <th class="py-3 px-4 w-40">Franja horaria</th>
+                  <th class="py-3 px-3">Martes</th>
+                  <th class="py-3 px-3">Miércoles</th>
+                  <th class="py-3 px-3">Jueves</th>
+                  <th class="py-3 px-3">Viernes</th>
+                  <th class="py-3 px-3">Sábado</th>
+                </tr>
+              </thead>
+              <tbody id="admin-planning-tue-sat" class="divide-y divide-[#edebe9] text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] p-4 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#edebe9] pb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-semibold text-[#252423]">
+              Respuestas recibidas
+            </h3>
+            <p class="text-xs text-[#605e5c]">
+              Puedes editar cualquier respuesta (se cargará en el formulario para modificarla) o eliminarla.
+            </p>
+          </div>
+        </div>
+
+        <div id="admin-responses-container" class="space-y-3"></div>
+      </div>
+
+      <details class="bg-white rounded-lg shadow-sm border border-[#e1dfdd] p-4 sm:p-6 group">
+        <summary class="flex items-center justify-between cursor-pointer list-none font-semibold text-xs sm:text-base text-[#252423]">
+          <span class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[#eef7f7] text-[#03787c] border border-[#03787c]/20 shrink-0">
+              Ayuda rápida
+            </span>
+            <span>Cómo subir este formulario gratis a GitHub Pages y cómo abrir este panel oculto</span>
+          </span>
+          <span class="text-xs text-[#03787c] group-open:rotate-180 transition-transform ml-2">▼</span>
+        </summary>
+
+        <div class="mt-4 pt-4 border-t border-[#edebe9] space-y-4 text-xs sm:text-sm text-[#323130]">
+          <div class="rounded bg-[#eef7f7]/60 border border-[#03787c]/25 p-3.5 text-xs">
+            <strong>Cómo abrir este panel oculto:</strong> Los hermanos nunca verán este panel. Para abrirlo tú, usa cualquiera de estas tres vías e introduce tu PIN (por defecto <code class="font-mono font-bold">1234</code>):
+            <ul class="list-disc list-inside mt-1 space-y-0.5 text-[#024e51]">
+              <li>Añade <strong>#admin</strong> al final de la dirección en el navegador (ej. <code class="font-mono">https://tu-usuario.github.io/vigilancia-salon-sueca/#admin</code>).</li>
+              <li>En ordenador, pulsa <strong>Ctrl + Alt + A</strong> (o <strong>Cmd + Alt + A</strong> en Mac).</li>
+              <li>En móvil o tablet, pulsa <strong>5 veces seguidas</strong> sobre el texto del pie de página <em>«No revele nunca su contraseña.»</em>.</li>
+            </ul>
+          </div>
+
+          <div class="rounded border border-[#e1dfdd] bg-[#faf9f8] p-4 space-y-1.5 text-xs">
+            <p class="font-semibold text-[#03787c] text-sm">Subirlo gratis a GitHub Pages</p>
+            <p class="leading-relaxed">
+              Guarda este archivo con el nombre exacto <strong>index.html</strong>, súbelo a tu repositorio público de GitHub y activa <em>Settings → Pages → Branch: main</em>.
+            </p>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <div id="modal-admin-auth" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-md w-full shadow-xl border border-[#e1dfdd] overflow-hidden">
+      <div class="h-1.5 w-full bg-[#03787c]"></div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base sm:text-lg font-semibold text-[#252423]">
+            Acceso Administrador
+          </h3>
+          <button type="button" onclick="closeAdminAuthModal()" class="text-[#605e5c] hover:text-[#252423] font-bold cursor-pointer">✕</button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[#605e5c]">
+          Introduce la clave PIN de administrador para abrir el panel de control y el cuadrante semanal.
+        </p>
+
+        <form onsubmit="submitAdminAuth(event)" class="space-y-3">
+          <div>
+            <label for="input-admin-pin" class="block text-xs font-semibold text-[#323130] mb-1">
+              Clave PIN de administrador
+            </label>
+            <input
+              id="input-admin-pin"
+              type="password"
+              inputmode="numeric"
+              autocomplete="current-password"
+              placeholder="••••"
+              class="w-full rounded border border-[#8a8886] px-3 py-2 text-sm text-[#252423] focus:border-[#03787c] focus:outline-none"
+            />
+            <p id="error-admin-pin" class="hidden text-xs text-[#a4262c] font-medium mt-1">
+              Clave incorrecta. Inténtalo de nuevo.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onclick="closeAdminAuthModal()"
+              class="px-4 py-2 rounded bg-[#f3f2f1] hover:bg-[#e1dfdd] text-[#323130] text-xs font-semibold transition cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded bg-[#03787c] hover:bg-[#026367] text-white text-xs font-semibold transition cursor-pointer"
+            >
+              Entrar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-confirm-clear" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-md w-full shadow-xl border border-[#e1dfdd] p-6 space-y-4">
+      <h3 class="text-base font-semibold text-[#252423]">
+        ¿Vaciar todas las respuestas guardadas?
+      </h3>
+      <p class="text-xs sm:text-sm text-[#605e5c]">
+        Esta acción eliminará todas las respuestas almacenadas actualmente en el cuadrante.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button
+          type="button"
+          onclick="closeConfirmClearAllModal()"
+          class="px-4 py-2 rounded bg-[#f3f2f1] hover:bg-[#e1dfdd] text-[#323130] text-xs font-semibold cursor-pointer"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          onclick="confirmClearAllResponses()"
+          class="px-4 py-2 rounded bg-[#a4262c] hover:bg-rose-800 text-white text-xs font-semibold cursor-pointer"
+        >
+          Sí, vaciar todo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_RESPONSES = 'msforms_vigilancia_sueca_responses_v5';
+    const STORAGE_SETTINGS = 'msforms_vigilancia_sueca_settings_v5';
+
+    const MON_SUN_DAYS = ['Lunes', 'Domingo'];
+    const MON_SUN_SLOTS = [
+      '00:00 - 4:00',
+      '4:00 - 8:00',
+      '8:00 - 12:00',
+      '12:00 - 15:30',
+      '15:30 - 19:30',
+      '19:30 - 00:00',
+    ];
+
+    const TUE_SAT_DAYS = ['Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+    const TUE_SAT_SLOTS = [
+      '00:00 - 4:00',
+      '4:00 - 7:30',
+      '17:15 - 20:30',
+      '20:30 - 00:00',
+    ];
+
+    const DAY_SHORT_LABELS = {
+      Lunes: 'Lunes',
+      Martes: 'Mar',
+      Miércoles: 'Mié',
+      Jueves: 'Jue',
+      Viernes: 'Vie',
+      Sábado: 'Sáb',
+      Domingo: 'Domingo',
+    };
+
+    const ALL_DAYS_ORDER = [
+      { day: 'Lunes', slots: MON_SUN_SLOTS },
+      { day: 'Martes', slots: TUE_SAT_SLOTS },
+      { day: 'Miércoles', slots: TUE_SAT_SLOTS },
+      { day: 'Jueves', slots: TUE_SAT_SLOTS },
+      { day: 'Viernes', slots: TUE_SAT_SLOTS },
+      { day: 'Sábado', slots: TUE_SAT_SLOTS },
+      { day: 'Domingo', slots: MON_SUN_SLOTS },
+    ];
+
+    let settings = {
+      weekTitle: 'SEMANA DEL 4 AL 10 DE ENERO',
+      adminPin: '1234',
+      noConsecutive: false,
+      maxOnePerDay: false,
+      allowMultiDaysPerSlot: true,
+    };
+
+    const currentSelections = {
+      Lunes: [],
+      Martes: [],
+      Miércoles: [],
+      Jueves: [],
+      Viernes: [],
+      Sábado: [],
+      Domingo: [],
+    };
+
+    let editingResponseId = null;
+    let lastSubmittedReceipt = '';
+    let isAdminAuthenticated = false;
+
+    function getSlotsForDay(day) {
+      return MON_SUN_DAYS.includes(day) ? MON_SUN_SLOTS : TUE_SAT_SLOTS;
+    }
+
+    function getCellBlockReason(day, slot) {
+      const selectedInDay = currentSelections[day] || [];
+      if (selectedInDay.includes(slot)) return null;
+
+      if (settings.maxOnePerDay && selectedInDay.length >= 1) {
+        return `Máximo 1 turno por día (ya marcó ${selectedInDay[0]})`;
+      }
+
+      if (settings.noConsecutive && selectedInDay.length > 0) {
+        const daySlots = getSlotsForDay(day);
+        const idx = daySlots.indexOf(slot);
+        if (idx !== -1) {
+          const prevSlot = idx > 0 ? daySlots[idx - 1] : null;
+          const nextSlot = idx < daySlots.length - 1 ? daySlots[idx + 1] : null;
+          if (prevSlot && selectedInDay.includes(prevSlot)) {
+            return `No disponible: turno seguido a ${prevSlot}`;
+          }
+          if (nextSlot && selectedInDay.includes(nextSlot)) {
+            return `No disponible: turno seguido a ${nextSlot}`;
+          }
+        }
+      }
+
+      return null;
+    }
+
+    function sortSelectionsForDay(day) {
+      const order = getSlotsForDay(day);
+      currentSelections[day].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    }
+
+    function renderFormTables() {
+      const tbodyMonSun = document.getElementById('tbody-mon-sun');
+      const tbodyTueSat = document.getElementById('tbody-tue-sat');
+      const mobileMonSun = document.getElementById('mobile-cards-mon-sun');
+      const mobileTueSat = document.getElementById('mobile-cards-tue-sat');
+
+      const thMonSun = document.getElementById('th-row-action-mon-sun');
+      const thTueSat = document.getElementById('th-row-action-tue-sat');
+      if (thMonSun) thMonSun.classList.toggle('hidden', !settings.allowMultiDaysPerSlot);
+      if (thTueSat) thTueSat.classList.toggle('hidden', !settings.allowMultiDaysPerSlot);
+
+      tbodyMonSun.innerHTML = MON_SUN_SLOTS.map((slot, idx) => {
+        const bgClass = idx % 2 === 0 ? 'bg-[#faf9f8]' : 'bg-white';
+        const dayCells = MON_SUN_DAYS.map((day) => buildMatrixCellHTML(day, slot)).join('');
+        const rowBtnCell = settings.allowMultiDaysPerSlot
+          ? `<td class="py-3 px-3 text-right whitespace-nowrap">
+               <button
+                 type="button"
+                 onclick="toggleEntireRow('mon_sun', '${escapeJs(slot)}')"
+                 class="px-2.5 py-1 rounded text-[11px] font-medium border border-[#e1dfdd] bg-white hover:bg-[#eef7f7] hover:border-[#03787c]/40 text-[#03787c] transition cursor-pointer"
+               >
+                 Toda la fila
+               </button>
+             </td>`
+          : '';
+        return `
+          <tr class="${bgClass} hover:bg-[#eef7f7]/35 transition-colors">
+            <td class="py-3.5 px-4 font-medium text-[#252423] whitespace-nowrap">${slot}</td>
+            ${dayCells}
+            ${rowBtnCell}
+          </tr>
+        `;
+      }).join('');
+
+      mobileMonSun.innerHTML = MON_SUN_SLOTS.map((slot) => {
+        const pillsHTML = MON_SUN_DAYS.map((day) => buildMobilePillHTML(day, slot, false)).join('');
+        const rowActionHTML = settings.allowMultiDaysPerSlot
+          ? `<button
+               type="button"
+               onclick="toggleEntireRow('mon_sun', '${escapeJs(slot)}')"
+               class="px-2.5 py-1 rounded text-xs font-semibold border border-[#03787c]/30 bg-white active:bg-[#eef7f7] text-[#03787c] transition cursor-pointer"
+             >
+               Toda la fila
+             </button>`
+          : '';
+        return `
+          <div class="rounded-lg border border-[#e1dfdd] bg-[#faf9f8] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[#252423]">${slot}</span>
+              ${rowActionHTML}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${pillsHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      tbodyTueSat.innerHTML = TUE_SAT_SLOTS.map((slot, idx) => {
+        const bgClass = idx % 2 === 0 ? 'bg-[#faf9f8]' : 'bg-white';
+        const dayCells = TUE_SAT_DAYS.map((day) => buildMatrixCellHTML(day, slot)).join('');
+        const rowBtnCell = settings.allowMultiDaysPerSlot
+          ? `<td class="py-3 px-3 text-right whitespace-nowrap">
+               <button
+                 type="button"
+                 onclick="toggleEntireRow('tue_sat', '${escapeJs(slot)}')"
+                 class="px-2.5 py-1 rounded text-[11px] font-medium border border-[#e1dfdd] bg-white hover:bg-[#eef7f7] hover:border-[#03787c]/40 text-[#03787c] transition cursor-pointer"
+               >
+                 Toda la fila
+               </button>
+             </td>`
+          : '';
+        return `
+          <tr class="${bgClass} hover:bg-[#eef7f7]/35 transition-colors">
+            <td class="py-3.5 px-4 font-medium text-[#252423] whitespace-nowrap">${slot}</td>
+            ${dayCells}
+            ${rowBtnCell}
+          </tr>
+        `;
+      }).join('');
+
+      mobileTueSat.innerHTML = TUE_SAT_SLOTS.map((slot) => {
+        const pillsHTML = TUE_SAT_DAYS.map((day) => buildMobilePillHTML(day, slot, true)).join('');
+        const rowActionHTML = settings.allowMultiDaysPerSlot
+          ? `<button
+               type="button"
+               onclick="toggleEntireRow('tue_sat', '${escapeJs(slot)}')"
+               class="px-2.5 py-1 rounded text-xs font-semibold border border-[#03787c]/30 bg-white active:bg-[#eef7f7] text-[#03787c] transition cursor-pointer"
+             >
+               Toda la fila
+             </button>`
+          : '';
+        return `
+          <div class="rounded-lg border border-[#e1dfdd] bg-[#faf9f8] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[#252423]">${slot}</span>
+              ${rowActionHTML}
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              ${pillsHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      syncMatrixUIState();
+    }
+
+    function buildMatrixCellHTML(day, slot) {
+      return `
+        <td class="py-3 px-2 text-center align-middle transition-colors">
+          <div class="inline-flex flex-col items-center justify-center gap-1 min-h-[30px]">
+            <button
+              type="button"
+              role="checkbox"
+              aria-checked="false"
+              aria-label="${day} ${slot}"
+              data-day="${day}"
+              data-slot="${slot}"
+              onclick="onMatrixCircleClick('${escapeJs(day)}', '${escapeJs(slot)}')"
+              class="ms-radio-btn"
+            ></button>
+            <span
+              data-block-hint="${day}|${slot}"
+              class="hidden text-[10px] leading-tight text-[#8a8886] font-medium select-none"
+            >
+              No disponible:<br/>turno seguido
+            </span>
+          </div>
+        </td>
+      `;
+    }
+
+    function buildMobilePillHTML(day, slot, useCompactLabel) {
+      const primaryLabel = useCompactLabel ? DAY_SHORT_LABELS[day] : day;
+      return `
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked="false"
+          aria-label="${day} ${slot}"
+          data-mobile-day="${day}"
+          data-mobile-slot="${slot}"
+          onclick="onMatrixCircleClick('${escapeJs(day)}', '${escapeJs(slot)}')"
+          class="ms-mobile-pill"
+        >
+          <span class="flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-[#252423]">
+            <span data-mobile-dot class="w-4 h-4 rounded-full border-2 border-[#605e5c] bg-white inline-flex items-center justify-center shrink-0"></span>
+            <span>${primaryLabel}</span>
+          </span>
+          ${
+            useCompactLabel
+              ? `<span data-mobile-subday class="text-[10px] text-[#605e5c] leading-tight mt-0.5">${day}</span>`
+              : ''
+          }
+          <span
+            data-mobile-block-hint
+            class="hidden text-[10px] leading-tight text-[#8a8886] font-medium mt-0.5"
+          >
+            Turno seguido
+          </span>
+        </button>
+      `;
+    }
+
+    function onMatrixCircleClick(day, slot) {
+      const list = currentSelections[day];
+      const existingIdx = list.indexOf(slot);
+
+      if (existingIdx !== -1) {
+        list.splice(existingIdx, 1);
+        hideFormToast();
+        syncMatrixUIState();
+        updateLiveSummary();
+        return;
+      }
+
+      const blockReason = getCellBlockReason(day, slot);
+      if (blockReason) {
+        showFormToast(`${day} (${slot}) — ${blockReason}.`, 'warning');
+        return;
+      }
+
+      if (!settings.allowMultiDaysPerSlot) {
+        const groupDays = MON_SUN_DAYS.includes(day) ? MON_SUN_DAYS : TUE_SAT_DAYS;
+        groupDays.forEach((otherDay) => {
+          if (otherDay !== day) {
+            currentSelections[otherDay] = currentSelections[otherDay].filter((s) => s !== slot);
+          }
+        });
+      }
+
+      list.push(slot);
+      sortSelectionsForDay(day);
+      hideFormToast();
+      syncMatrixUIState();
+      updateLiveSummary();
+    }
+
+    function toggleEntireRow(groupKey, slot) {
+      if (!settings.allowMultiDaysPerSlot) return;
+      const groupDays = groupKey === 'mon_sun' ? MON_SUN_DAYS : TUE_SAT_DAYS;
+      const alreadyMarkedCount = groupDays.filter((d) => currentSelections[d].includes(slot)).length;
+
+      if (alreadyMarkedCount === groupDays.length) {
+        groupDays.forEach((d) => {
+          currentSelections[d] = currentSelections[d].filter((s) => s !== slot);
+        });
+        showFormToast(`Se ha desmarcado la franja "${slot}" en toda la fila.`, 'info');
+        syncMatrixUIState();
+        updateLiveSummary();
+        return;
+      }
+
+      let markedNow = 0;
+      const skippedDays = [];
+
+      groupDays.forEach((d) => {
+        if (currentSelections[d].includes(slot)) return;
+        const reason = getCellBlockReason(d, slot);
+        if (reason) {
+          skippedDays.push(d);
+        } else {
+          currentSelections[d].push(slot);
+          sortSelectionsForDay(d);
+          markedNow += 1;
+        }
+      });
+
+      if (skippedDays.length > 0 && markedNow > 0) {
+        showFormToast(
+          `Marcada la franja "${slot}" en ${markedNow} día(s). Omitidos por regla activa en el mismo día: ${skippedDays.join(', ')}.`,
+          'warning'
+        );
+      } else if (skippedDays.length > 0 && markedNow === 0) {
+        showFormToast(
+          `No se pudo marcar "${slot}" en ningún día de esta fila porque entra en conflicto con turnos ya marcados.`,
+          'warning'
+        );
+      } else {
+        showFormToast(`Franja "${slot}" marcada en todos los días de la fila.`, 'success');
+      }
+
+      syncMatrixUIState();
+      updateLiveSummary();
+    }
+
+    function syncMatrixUIState() {
+      const buttons = document.querySelectorAll('button[data-day][data-slot]');
+      buttons.forEach((btn) => {
+        const day = btn.getAttribute('data-day');
+        const slot = btn.getAttribute('data-slot');
+        const isChecked = (currentSelections[day] || []).includes(slot);
+        const blockReason = !isChecked ? getCellBlockReason(day, slot) : null;
+        const td = btn.closest('td');
+        const hintEl = td ? td.querySelector('[data-block-hint]') : null;
+
+        btn.setAttribute('aria-checked', String(isChecked));
+
+        if (isChecked) {
+          btn.setAttribute('data-checked', 'true');
+          btn.removeAttribute('data-blocked');
+          btn.title = `${day} (${slot}) — Seleccionado. Pulse de nuevo para quitar.`;
+          if (td) {
+            td.classList.add('ms-cell-selected');
+            td.classList.remove('ms-cell-blocked');
+          }
+          if (hintEl) hintEl.classList.add('hidden');
+        } else if (blockReason) {
+          btn.removeAttribute('data-checked');
+          btn.setAttribute('data-blocked', 'true');
+          btn.title = blockReason;
+          if (td) {
+            td.classList.remove('ms-cell-selected');
+            td.classList.add('ms-cell-blocked');
+          }
+          if (hintEl) {
+            hintEl.innerHTML = settings.maxOnePerDay
+              ? 'No disponible:<br/>1 turno/día'
+              : 'No disponible:<br/>turno seguido';
+            hintEl.classList.remove('hidden');
+          }
+        } else {
+          btn.removeAttribute('data-checked');
+          btn.removeAttribute('data-blocked');
+          btn.title = `Marcar ${day} (${slot})`;
+          if (td) {
+            td.classList.remove('ms-cell-selected', 'ms-cell-blocked');
+          }
+          if (hintEl) hintEl.classList.add('hidden');
+        }
+      });
+
+      const mobilePills = document.querySelectorAll('button[data-mobile-day][data-mobile-slot]');
+      mobilePills.forEach((pill) => {
+        const day = pill.getAttribute('data-mobile-day');
+        const slot = pill.getAttribute('data-mobile-slot');
+        const isChecked = (currentSelections[day] || []).includes(slot);
+        const blockReason = !isChecked ? getCellBlockReason(day, slot) : null;
+        const dotEl = pill.querySelector('[data-mobile-dot]');
+        const subdayEl = pill.querySelector('[data-mobile-subday]');
+        const hintEl = pill.querySelector('[data-mobile-block-hint]');
+
+        pill.setAttribute('aria-checked', String(isChecked));
+
+        if (isChecked) {
+          pill.setAttribute('data-checked', 'true');
+          pill.removeAttribute('data-blocked');
+          if (dotEl) {
+            dotEl.style.borderColor = '#03787c';
+            dotEl.style.backgroundColor = '#03787c';
+            dotEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-white block"></span>';
+          }
+          if (subdayEl) subdayEl.classList.remove('hidden');
+          if (hintEl) hintEl.classList.add('hidden');
+        } else if (blockReason) {
+          pill.removeAttribute('data-checked');
+          pill.setAttribute('data-blocked', 'true');
+          if (dotEl) {
+            dotEl.style.borderColor = '#c8c6c4';
+            dotEl.style.backgroundColor = '#edebe9';
+            dotEl.innerHTML = '';
+          }
+          if (subdayEl) subdayEl.classList.add('hidden');
+          if (hintEl) {
+            hintEl.textContent = settings.maxOnePerDay ? '1 turno/día' : 'Turno seguido';
+            hintEl.classList.remove('hidden');
+          }
+        } else {
+          pill.removeAttribute('data-checked');
+          pill.removeAttribute('data-blocked');
+          if (dotEl) {
+            dotEl.style.borderColor = '#605e5c';
+            dotEl.style.backgroundColor = '#ffffff';
+            dotEl.innerHTML = '';
+          }
+          if (subdayEl) subdayEl.classList.remove('hidden');
+          if (hintEl) hintEl.classList.add('hidden');
+        }
+      });
+    }
+
+    function clearSingleDay(day) {
+      currentSelections[day] = [];
+      syncMatrixUIState();
+      updateLiveSummary();
+      showFormToast(`Se han limpiado los turnos de ${day}.`, 'info');
+    }
+
+    function clearMultipleDays(days) {
+      days.forEach((d) => {
+        currentSelections[d] = [];
+      });
+      syncMatrixUIState();
+      updateLiveSummary();
+      showFormToast(`Se han limpiado los turnos de ${days.join(', ')}.`, 'info');
+    }
+
+    function resetCurrentFormSelections(alsoResetName = false) {
+      Object.keys(currentSelections).forEach((d) => {
+        currentSelections[d] = [];
+      });
+      if (alsoResetName) {
+        document.getElementById('input-volunteer-name').value = '';
+        editingResponseId = null;
+      }
+      document.getElementById('error-volunteer-name').classList.add('hidden');
+      document.getElementById('form-submit-inline-msg').textContent = '';
+      syncMatrixUIState();
+      updateLiveSummary();
+    }
+
+    function showFormToast(text, tone = 'info') {
+      const box = document.getElementById('form-rule-toast');
+      const label = document.getElementById('form-rule-toast-text');
+      box.className = 'rounded-lg border px-4 py-3 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-2xs';
+
+      if (tone === 'warning') {
+        box.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+      } else if (tone === 'success') {
+        box.classList.add('bg-[#eef7f7]', 'border-[#03787c]/30', 'text-[#024e51]');
+      } else {
+        box.classList.add('bg-white', 'border-[#e1dfdd]', 'text-[#323130]');
+      }
+
+      label.textContent = text;
+      box.classList.remove('hidden');
+    }
+
+    function hideFormToast() {
+      document.getElementById('form-rule-toast').classList.add('hidden');
+    }
+
+    function formatResponseReceipt(name, slotsObj, weekStr) {
+      let total = 0;
+      const lines = [
+        'Vigilancia Salón del Reino Sueca',
+        `${weekStr}`,
+        `Nombre: ${name || '(Sin indicar)'}`,
+        '------------------------------------------',
+      ];
+
+      ALL_DAYS_ORDER.forEach(({ day }) => {
+        const list = slotsObj[day] || [];
+        total += list.length;
+        lines.push(`${day}: ${list.length > 0 ? list.join(' y ') : 'No disponible'}`);
+      });
+
+      lines.push('------------------------------------------');
+      lines.push(`Total turnos ofrecidos: ${total}`);
+      return lines.join('\n');
+    }
+
+    function updateLiveSummary() {
+      const cardsEl = document.getElementById('live-summary-cards');
+      const counterEl = document.getElementById('live-summary-counter');
+      let total = 0;
+
+      cardsEl.innerHTML = ALL_DAYS_ORDER.map(({ day }) => {
+        const list = currentSelections[day] || [];
+        total += list.length;
+        return `
+          <div class="rounded border ${
+            list.length > 0 ? 'border-[#03787c]/40 bg-[#eef7f7]/45' : 'border-[#e1dfdd] bg-[#faf9f8]'
+          } p-2.5 flex flex-col justify-between min-h-[70px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#252423]">${day}</span>
+              ${
+                list.length > 0
+                  ? `<button type="button" onclick="clearSingleDay('${escapeJs(day)}')" title="Quitar ${day}" class="text-[11px] text-[#605e5c] hover:text-[#a4262c] cursor-pointer">✕</button>`
+                  : ''
+              }
+            </div>
+            <div class="mt-1.5 flex flex-col gap-1">
+              ${
+                list.length > 0
+                  ? list
+                      .map(
+                        (s) =>
+                          `<span class="inline-block text-[11px] font-semibold text-[#03787c] bg-white px-1.5 py-0.5 rounded border border-[#03787c]/20">${s}</span>`
+                      )
+                      .join('')
+                  : '<span class="text-[11px] text-[#8a8886]">Sin turno</span>'
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      counterEl.textContent = `${total} ${total === 1 ? 'turno marcado' : 'turnos marcados'} en la semana.`;
+    }
+
+    function copyLiveSummaryText() {
+      const name = document.getElementById('input-volunteer-name').value.trim();
+      const text = formatResponseReceipt(name, currentSelections, settings.weekTitle);
+      copyToClipboardSafe(text, () => {
+        const lbl = document.getElementById('live-copy-btn-text');
+        lbl.textContent = '¡Copiado!';
+        setTimeout(() => {
+          lbl.textContent = 'Copiar resumen';
+        }, 1800);
+      });
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('input-volunteer-name');
+      const nameErr = document.getElementById('error-volunteer-name');
+      const inlineMsg = document.getElementById('form-submit-inline-msg');
+
+      const nameVal = nameInput.value.trim();
+      if (!nameVal) {
+        nameErr.classList.remove('hidden');
+        inlineMsg.textContent = 'Por favor, escriba su nombre.';
+        nameInput.focus();
+        return;
+      }
+
+      const totalSlots = Object.values(currentSelections).reduce((sum, arr) => sum + arr.length, 0);
+      if (totalSlots === 0) {
+        inlineMsg.textContent = 'Debe marcar al menos 1 turno disponible.';
+        showFormToast('Marque al menos un horario disponible antes de pulsar Enviar.', 'warning');
+        return;
+      }
+
+      nameErr.classList.add('hidden');
+      inlineMsg.textContent = '';
+
+      const slotsClone = {};
+      ALL_DAYS_ORDER.forEach(({ day }) => {
+        slotsClone[day] = [...(currentSelections[day] || [])];
+      });
+
+      const nowStr = new Date().toLocaleString('es-ES', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
+      const list = loadResponsesFromStorage();
+
+      if (editingResponseId) {
+        const idx = list.findIndex((r) => r.id === editingResponseId);
+        if (idx !== -1) {
+          list[idx] = {
+            ...list[idx],
+            name: nameVal,
+            weekTitle: settings.weekTitle,
+            submittedAt: nowStr + ' (editado)',
+            slots: slotsClone,
+          };
+        } else {
+          list.unshift({
+            id: 'r_' + Date.now(),
+            name: nameVal,
+            weekTitle: settings.weekTitle,
+            submittedAt: nowStr,
+            isSample: false,
+            slots: slotsClone,
+          });
+        }
+        editingResponseId = null;
+      } else {
+        list.unshift({
+          id: 'r_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          name: nameVal,
+          weekTitle: settings.weekTitle,
+          submittedAt: nowStr,
+          isSample: false,
+          slots: slotsClone,
+        });
+      }
+
+      saveResponsesToStorage(list);
+
+      lastSubmittedReceipt = formatResponseReceipt(nameVal, slotsClone, settings.weekTitle);
+      document.getElementById('confirm-week-label').textContent =
+        `Vigilancia Salón del Reino Sueca · ${settings.weekTitle}`;
+      document.getElementById('confirm-receipt-pre').textContent = lastSubmittedReceipt;
+
+      showOnlySection('view-confirmation');
+    }
+
+    function copyConfirmationReceiptText() {
+      copyToClipboardSafe(lastSubmittedReceipt, () => {
+        const lbl = document.getElementById('confirm-copy-btn-text');
+        lbl.textContent = '¡Resumen copiado!';
+        setTimeout(() => {
+          lbl.textContent = 'Copiar resumen para WhatsApp';
+        }, 2000);
+      });
+    }
+
+    function handleSendAnotherResponse() {
+      resetCurrentFormSelections(true);
+      hideFormToast();
+      switchToFormView();
+    }
+
+    function loadSettingsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SETTINGS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          settings = { ...settings, ...parsed };
+        }
+      } catch (e) {
+        // Usar valores por defecto
+      }
+      applySettingsToUI();
+    }
+
+    function saveSettingsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+      } catch (e) {
+        // Ignorar
+      }
+    }
+
+    function applySettingsToUI() {
+      document.getElementById('form-week-subtitle').textContent = `${settings.weekTitle} - Disponibilidad`;
+      document.getElementById('admin-matrix-week-pill').textContent = settings.weekTitle;
+      document.getElementById('admin-week-title-input').value = settings.weekTitle;
+      document.getElementById('admin-current-pin-label').textContent = settings.adminPin;
+
+      document.getElementById('rule-toggle-no-consecutive').checked = Boolean(settings.noConsecutive);
+      document.getElementById('rule-toggle-max-one').checked = Boolean(settings.maxOnePerDay);
+      document.getElementById('rule-toggle-multi-days').checked = Boolean(settings.allowMultiDaysPerSlot);
+
+      const helper = document.getElementById('form-helper-instructions');
+      if (settings.allowMultiDaysPerSlot) {
+        helper.innerHTML =
+          'Pulse los días y horarios en los que esté disponible. Puede marcar <strong>varios días en la misma franja</strong> y volver a pulsar un turno marcado para quitarlo.';
+      } else {
+        helper.innerHTML =
+          'Pulse el día y horario en el que esté disponible (1 día por franja horaria). Vuelva a pulsar un turno marcado para quitarlo.';
+      }
+    }
+
+    function loadResponsesFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_RESPONSES);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveResponsesToStorage(list) {
+      try {
+        localStorage.setItem(STORAGE_RESPONSES, JSON.stringify(list));
+      } catch (e) {
+        // Ignorar
+      }
+      updateResponseCounters();
+    }
+
+    function updateResponseCounters() {
+      const count = loadResponsesFromStorage().length;
+      document.getElementById('admin-count-pill').textContent =
+        `${count} ${count === 1 ? 'respuesta' : 'respuestas'}`;
+    }
+
+    function restoreSampleResponses(silent = false) {
+      const existingNonSample = loadResponsesFromStorage().filter((r) => !r.isSample);
+      const stamp = new Date().toLocaleString('es-ES', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
+      const examples = [
+        {
+          id: 'sample_antonio',
+          name: 'Antonio García',
+          weekTitle: settings.weekTitle,
+          submittedAt: stamp,
+          isSample: true,
+          slots: {
+            Lunes: ['8:00 - 12:00', '15:30 - 19:30'],
+            Martes: ['17:15 - 20:30'],
+            Miércoles: ['17:15 - 20:30'],
+            Jueves: [],
+            Viernes: ['17:15 - 20:30'],
+            Sábado: [],
+            Domingo: ['8:00 - 12:00'],
+          },
+        },
+        {
+          id: 'sample_manuel',
+          name: 'Manuel López',
+          weekTitle: settings.weekTitle,
+          submittedAt: stamp,
+          isSample: true,
+          slots: {
+            Lunes: ['00:00 - 4:00'],
+            Martes: ['00:00 - 4:00'],
+            Miércoles: ['00:00 - 4:00'],
+            Jueves: ['00:00 - 4:00'],
+            Viernes: [],
+            Sábado: [],
+            Domingo: ['19:30 - 00:00'],
+          },
+        },
+        {
+          id: 'sample_carlos',
+          name: 'Carlos Ruiz',
+          weekTitle: settings.weekTitle,
+          submittedAt: stamp,
+          isSample: true,
+          slots: {
+            Lunes: ['12:00 - 15:30'],
+            Martes: ['20:30 - 00:00'],
+            Miércoles: [],
+            Jueves: ['20:30 - 00:00'],
+            Viernes: ['20:30 - 00:00'],
+            Sábado: ['20:30 - 00:00'],
+            Domingo: ['12:00 - 15:30'],
+          },
+        },
+        {
+          id: 'sample_jose',
+          name: 'José Martínez',
+          weekTitle: settings.weekTitle,
+          submittedAt: stamp,
+          isSample: true,
+          slots: {
+            Lunes: ['4:00 - 8:00', '19:30 - 00:00'],
+            Martes: ['4:00 - 7:30'],
+            Miércoles: ['4:00 - 7:30'],
+            Jueves: ['4:00 - 7:30'],
+            Viernes: ['4:00 - 7:30'],
+            Sábado: ['4:00 - 7:30'],
+            Domingo: ['4:00 - 8:00'],
+          },
+        },
+      ];
+
+      saveResponsesToStorage([...examples, ...existingNonSample]);
+      renderAdminPanel();
+      if (!silent) showAdminToast('Se han cargado 4 respuestas de ejemplo en el cuadrante.');
+    }
+
+    function removeOnlySampleResponses() {
+      const filtered = loadResponsesFromStorage().filter((r) => !r.isSample);
+      saveResponsesToStorage(filtered);
+      renderAdminPanel();
+      showAdminToast('Se han eliminado las respuestas de ejemplo.');
+    }
+
+    function showOnlySection(sectionId) {
+      ['view-form', 'view-confirmation', 'view-admin'].forEach((id) => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(sectionId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToFormView() {
+      renderFormTables();
+      updateLiveSummary();
+      showOnlySection('view-form');
+    }
+
+    function openAdminAuthModal() {
+      if (isAdminAuthenticated) {
+        openAdminView();
+        return;
+      }
+      document.getElementById('input-admin-pin').value = '';
+      document.getElementById('error-admin-pin').classList.add('hidden');
+      document.getElementById('modal-admin-auth').classList.remove('hidden');
+      setTimeout(() => document.getElementById('input-admin-pin').focus(), 60);
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById('modal-admin-auth').classList.add('hidden');
+    }
+
+    function submitAdminAuth(event) {
+      event.preventDefault();
+      const pin = document.getElementById('input-admin-pin').value.trim();
+      if (pin === settings.adminPin) {
+        isAdminAuthenticated = true;
+        closeAdminAuthModal();
+        openAdminView();
+      } else {
+        document.getElementById('error-admin-pin').classList.remove('hidden');
+      }
+    }
+
+    function openAdminView() {
+      renderAdminPanel();
+      showOnlySection('view-admin');
+    }
+
+    function logoutAdminAndReturnToForm() {
+      isAdminAuthenticated = false;
+      try {
+        if (window.location.hash === '#admin') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (e) {
+        // Ignorar
+      }
+      switchToFormView();
+    }
+
+    function setupSecretAdminTriggers() {
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.altKey && (e.key === 'a' || e.key === 'A')) {
+          e.preventDefault();
+          openAdminAuthModal();
+        }
+      });
+
+      const checkHashForAdmin = () => {
+        if (window.location.hash.toLowerCase() === '#admin') {
+          openAdminAuthModal();
+        }
+      };
+      window.addEventListener('hashchange', checkHashForAdmin);
+      checkHashForAdmin();
+
+      let tapCount = 0;
+      let tapTimer = null;
+      const footerTrigger = document.getElementById('secret-admin-trigger');
+      if (footerTrigger) {
+        footerTrigger.addEventListener('click', () => {
+          tapCount += 1;
+          clearTimeout(tapTimer);
+          if (tapCount >= 5) {
+            tapCount = 0;
+            openAdminAuthModal();
+          } else {
+            tapTimer = setTimeout(() => {
+              tapCount = 0;
+            }, 1500);
+          }
+        });
+      }
+    }
+
+    function updateWeekTitleFromAdmin() {
+      const val = document.getElementById('admin-week-title-input').value.trim();
+      if (!val) return;
+      settings.weekTitle = val.toUpperCase();
+      saveSettingsToStorage();
+      applySettingsToUI();
+      showAdminToast('Título de la semana actualizado correctamente.');
+    }
+
+    function updateAdminPinFromPanel() {
+      const val = document.getElementById('admin-new-pin-input').value.trim();
+      if (val.length < 4) {
+        showAdminToast('La nueva clave debe tener al menos 4 caracteres.');
+        return;
+      }
+      settings.adminPin = val;
+      saveSettingsToStorage();
+      applySettingsToUI();
+      document.getElementById('admin-new-pin-input').value = '';
+      showAdminToast('Clave PIN de administrador actualizada correctamente.');
+    }
+
+    function handleRuleToggleChange(ruleKey) {
+      if (ruleKey === 'noConsecutive') {
+        settings.noConsecutive = document.getElementById('rule-toggle-no-consecutive').checked;
+      } else if (ruleKey === 'maxOnePerDay') {
+        settings.maxOnePerDay = document.getElementById('rule-toggle-max-one').checked;
+      } else if (ruleKey === 'allowMultiDaysPerSlot') {
+        settings.allowMultiDaysPerSlot = document.getElementById('rule-toggle-multi-days').checked;
+      }
+
+      saveSettingsToStorage();
+      applySettingsToUI();
+      renderFormTables();
+      updateLiveSummary();
+      showAdminToast('Reglas del formulario actualizadas.');
+    }
+
+    function editStoredResponse(id) {
+      const list = loadResponsesFromStorage();
+      const target = list.find((r) => r.id === id);
+      if (!target) return;
+
+      editingResponseId = target.id;
+      document.getElementById('input-volunteer-name').value = target.name;
+      ALL_DAYS_ORDER.forEach(({ day }) => {
+        currentSelections[day] = [...(target.slots[day] || [])];
+      });
+
+      switchToFormView();
+      showFormToast(`Editando la respuesta de "${target.name}". Modifique los turnos y pulse Enviar para guardar.`, 'info');
+    }
+
+    function deleteStoredResponse(id) {
+      const filtered = loadResponsesFromStorage().filter((r) => r.id !== id);
+      saveResponsesToStorage(filtered);
+      renderAdminPanel();
+      showAdminToast('Respuesta eliminada del cuadrante.');
+    }
+
+    function openConfirmClearAllModal() {
+      document.getElementById('modal-confirm-clear').classList.remove('hidden');
+    }
+
+    function closeConfirmClearAllModal() {
+      document.getElementById('modal-confirm-clear').classList.add('hidden');
+    }
+
+    function confirmClearAllResponses() {
+      saveResponsesToStorage([]);
+      closeConfirmClearAllModal();
+      renderAdminPanel();
+      showAdminToast('Se han vaciado todas las respuestas.');
+    }
+
+    function showAdminToast(text) {
+      const box = document.getElementById('admin-toast');
+      document.getElementById('admin-toast-text').textContent = text;
+      box.classList.remove('hidden');
+    }
+
+    function buildWeeklyPlanningMatrix(responses) {
+      const matrix = {};
+      ALL_DAYS_ORDER.forEach(({ day, slots }) => {
+        matrix[day] = {};
+        slots.forEach((slot) => {
+          matrix[day][slot] = [];
+        });
+      });
+
+      responses.forEach((resp) => {
+        if (!resp || !resp.slots) return;
+        ALL_DAYS_ORDER.forEach(({ day, slots }) => {
+          (resp.slots[day] || []).forEach((slot) => {
+            if (matrix[day] && Array.isArray(matrix[day][slot])) {
+              matrix[day][slot].push(resp.name);
+            }
+          });
+        });
+      });
+
+      return matrix;
+    }
+
+    function renderAdminPanel() {
+      const responses = loadResponsesFromStorage();
+      updateResponseCounters();
+      const matrix = buildWeeklyPlanningMatrix(responses);
+
+      let totalSlots = 0;
+      let coveredSlots = 0;
+
+      ALL_DAYS_ORDER.forEach(({ day, slots }) => {
+        slots.forEach((slot) => {
+          totalSlots += 1;
+          if ((matrix[day][slot] || []).length > 0) coveredSlots += 1;
+        });
+      });
+
+      const missingSlots = totalSlots - coveredSlots;
+      const pct = totalSlots > 0 ? Math.round((coveredSlots / totalSlots) * 100) : 0;
+
+      document.getElementById('admin-kpi-cards').innerHTML = `
+        <div class="bg-white rounded-lg border border-[#e1dfdd] p-4 shadow-2xs">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[#605e5c]">Hermanos registrados</p>
+          <p class="text-2xl font-bold text-[#252423] mt-1">${responses.length}</p>
+          <p class="text-xs text-[#605e5c] mt-0.5">Total de envíos en el cuadrante</p>
+        </div>
+        <div class="bg-white rounded-lg border border-emerald-200 p-4 shadow-2xs">
+          <p class="text-xs font-semibold uppercase tracking-wide text-emerald-700">Turnos con disponibilidad</p>
+          <p class="text-2xl font-bold text-emerald-700 mt-1">${coveredSlots} <span class="text-sm font-normal text-[#605e5c]">/ ${totalSlots} (${pct}%)</span></p>
+          <p class="text-xs text-[#605e5c] mt-0.5">Franjas con al menos 1 hermano</p>
+        </div>
+        <div class="bg-white rounded-lg border ${missingSlots > 0 ? 'border-rose-200' : 'border-emerald-200'} p-4 shadow-2xs">
+          <p class="text-xs font-semibold uppercase tracking-wide ${missingSlots > 0 ? 'text-[#a4262c]' : 'text-emerald-700'}">Turnos sin cubrir</p>
+          <p class="text-2xl font-bold ${missingSlots > 0 ? 'text-[#a4262c]' : 'text-emerald-700'} mt-1">${missingSlots}</p>
+          <p class="text-xs text-[#605e5c] mt-0.5">${missingSlots > 0 ? 'Franjas pendientes de cubrir' : 'Toda la semana tiene candidatos'}</p>
+        </div>
+      `;
+
+      document.getElementById('admin-planning-mon-sun').innerHTML = MON_SUN_SLOTS.map((slot) => {
+        const cells = MON_SUN_DAYS.map((day) => renderPlanningMatrixCell(matrix[day][slot])).join('');
+        return `
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#252423] bg-[#faf9f8] whitespace-nowrap">${slot}</td>
+            ${cells}
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('admin-mobile-planning-mon-sun').innerHTML = MON_SUN_SLOTS.map((slot) => {
+        const dayRows = MON_SUN_DAYS.map((day) => renderMobilePlanningRow(day, matrix[day][slot])).join('');
+        return `
+          <div class="rounded-lg border border-[#e1dfdd] bg-[#faf9f8] p-3 space-y-2">
+            <div class="text-xs font-bold text-[#252423] border-b border-[#e1dfdd] pb-1.5">${slot}</div>
+            <div class="space-y-1.5">${dayRows}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('admin-planning-tue-sat').innerHTML = TUE_SAT_SLOTS.map((slot) => {
+        const cells = TUE_SAT_DAYS.map((day) => renderPlanningMatrixCell(matrix[day][slot])).join('');
+        return `
+          <tr>
+            <td class="py-3 px-4 font-semibold text-[#252423] bg-[#faf9f8] whitespace-nowrap">${slot}</td>
+            ${cells}
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('admin-mobile-planning-tue-sat').innerHTML = TUE_SAT_SLOTS.map((slot) => {
+        const dayRows = TUE_SAT_DAYS.map((day) => renderMobilePlanningRow(day, matrix[day][slot])).join('');
+        return `
+          <div class="rounded-lg border border-[#e1dfdd] bg-[#faf9f8] p-3 space-y-2">
+            <div class="text-xs font-bold text-[#252423] border-b border-[#e1dfdd] pb-1.5">${slot}</div>
+            <div class="space-y-1.5">${dayRows}</div>
+          </div>
+        `;
+      }).join('');
+
+      const container = document.getElementById('admin-responses-container');
+      if (responses.length === 0) {
+        container.innerHTML = `
+          <div class="rounded border border-dashed border-[#c8c6c4] p-6 text-center space-y-1.5">
+            <p class="text-sm font-semibold text-[#323130]">No hay respuestas registradas todavía</p>
+            <p class="text-xs text-[#605e5c]">
+              Cuando se envíen disponibilidades aparecerán aquí automáticamente, o puedes pulsar «Cargar 4 ejemplos».
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = responses
+        .map((resp) => {
+          const pills = ALL_DAYS_ORDER.map(({ day }) => {
+            const list = resp.slots[day] || [];
+            if (list.length === 0) return '';
+            return `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs bg-[#eef7f7] text-[#024e51] border border-[#03787c]/20">
+                <strong>${day}:</strong> ${list.join(' y ')}
+              </span>
+            `;
+          })
+            .filter(Boolean)
+            .join('');
+
+          return `
+            <div class="rounded border border-[#e1dfdd] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 hover:bg-[#faf9f8] transition">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm sm:text-base font-semibold text-[#252423]">${escapeHtml(resp.name)}</span>
+                  ${
+                    resp.isSample
+                      ? '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900">Ejemplo</span>'
+                      : ''
+                  }
+                  <span class="text-xs text-[#605e5c]">${escapeHtml(resp.submittedAt || '')}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${pills || '<span class="text-xs text-[#8a8886]">Sin turnos</span>'}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+                <button
+                  type="button"
+                  onclick="editStoredResponse('${escapeJs(resp.id)}')"
+                  class="px-3 py-1.5 rounded border border-[#8a8886] bg-white hover:bg-[#f3f2f1] text-[#323130] text-xs font-semibold transition cursor-pointer"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteStoredResponse('${escapeJs(resp.id)}')"
+                  class="px-3 py-1.5 rounded border border-rose-200 bg-rose-50 hover:bg-rose-100 text-[#a4262c] text-xs font-semibold transition cursor-pointer"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderPlanningMatrixCell(names) {
+      if (!names || names.length === 0) {
+        return `
+          <td class="py-2.5 px-3 align-top bg-rose-50/75 border-l border-[#edebe9]">
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-100 text-[#a4262c] border border-rose-200">
+              Sin cubrir
+            </span>
+          </td>
+        `;
+      }
+
+      const badges = names
+        .map(
+          (n) =>
+            `<span class="inline-block px-2 py-0.5 rounded text-xs font-medium bg-white text-emerald-900 border border-emerald-300 shadow-2xs">${escapeHtml(n)}</span>`
+        )
+        .join(' ');
+
+      return `
+        <td class="py-2.5 px-3 align-top bg-emerald-50/75 border-l border-[#edebe9]">
+          <div class="flex flex-wrap gap-1">
+            ${badges}
+          </div>
+        </td>
+      `;
+    }
+
+    function renderMobilePlanningRow(day, names) {
+      if (!names || names.length === 0) {
+        return `
+          <div class="flex items-center justify-between gap-2 rounded px-2.5 py-1.5 bg-rose-50/80 border border-rose-200/80">
+            <span class="text-xs font-semibold text-[#323130]">${day}</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-100 text-[#a4262c]">Sin cubrir</span>
+          </div>
+        `;
+      }
+      const badges = names
+        .map(
+          (n) =>
+            `<span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-white text-emerald-900 border border-emerald-300">${escapeHtml(n)}</span>`
+        )
+        .join(' ');
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-1.5 rounded px-2.5 py-1.5 bg-emerald-50/80 border border-emerald-200/80">
+          <span class="text-xs font-semibold text-[#323130]">${day}</span>
+          <div class="flex flex-wrap gap-1 justify-end">${badges}</div>
+        </div>
+      `;
+    }
+
+    function copyPlanningWhatsApp() {
+      const responses = loadResponsesFromStorage();
+      const matrix = buildWeeklyPlanningMatrix(responses);
+
+      const lines = [
+        '*VIGILANCIA SALÓN DEL REINO SUECA*',
+        `*${settings.weekTitle}*`,
+        `Disponibilidad recibida (${responses.length} hermanos):`,
+        '',
+      ];
+
+      ALL_DAYS_ORDER.forEach(({ day, slots }) => {
+        lines.push(`📅 *${day.toUpperCase()}*`);
+        slots.forEach((slot) => {
+          const names = matrix[day][slot] || [];
+          if (names.length > 0) {
+            lines.push(`  ✅ ${slot}: ${names.join(', ')}`);
+          } else {
+            lines.push(`  ⚠️ ${slot}: _SIN CUBRIR_`);
+          }
+        });
+        lines.push('');
+      });
+
+      copyToClipboardSafe(lines.join('\n'), () => {
+        const lbl = document.getElementById('admin-wa-btn-label');
+        lbl.textContent = '¡Planning copiado!';
+        setTimeout(() => {
+          lbl.textContent = 'Copiar Planning para WhatsApp';
+        }, 2000);
+        showAdminToast('Cuadrante semanal copiado listo para enviar por WhatsApp.');
+      });
+    }
+
+    function downloadPlanningCSV() {
+      const responses = loadResponsesFromStorage();
+      const matrix = buildWeeklyPlanningMatrix(responses);
+      const rows = [
+        ['Vigilancia Salón del Reino Sueca', settings.weekTitle],
+        [],
+        ['Día', 'Franja horaria', 'Estado', 'Hermanos disponibles'],
+      ];
+
+      ALL_DAYS_ORDER.forEach(({ day, slots }) => {
+        slots.forEach((slot) => {
+          const names = matrix[day][slot] || [];
+          rows.push([
+            day,
+            slot,
+            names.length > 0 ? 'Con disponibilidad' : 'Sin cubrir',
+            names.join(' / '),
+          ]);
+        });
+      });
+
+      triggerCSVDownload(rows, 'planning_vigilancia_salon_sueca.csv');
+    }
+
+    function downloadResponsesCSV() {
+      const responses = loadResponsesFromStorage();
+      const header = ['Nombre', 'Fecha', 'Semana', ...ALL_DAYS_ORDER.map((d) => d.day)];
+      const rows = [header];
+
+      responses.forEach((r) => {
+        rows.push([
+          r.name,
+          r.submittedAt || '',
+          r.weekTitle || settings.weekTitle,
+          ...ALL_DAYS_ORDER.map(({ day }) => (r.slots[day] || []).join(' | ')),
+        ]);
+      });
+
+      triggerCSVDownload(rows, 'respuestas_vigilancia_salon_sueca.csv');
+    }
+
+    function triggerCSVDownload(rows, filename) {
+      const content =
+        '\uFEFF' +
+        rows
+          .map((row) => row.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(';'))
+          .join('\r\n');
+
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyToClipboardSafe(text, callback) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      try {
+        document.execCommand('copy');
+        if (callback) callback();
+      } catch (e) {
+        // Silencioso
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/'/g, "\'");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSettingsFromStorage();
+      updateResponseCounters();
+      renderFormTables();
+      updateLiveSummary();
+      setupSecretAdminTriggers();
+    });
+  </script>
+</body>
+</html>
